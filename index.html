@@ -1,246 +1,147 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Needles — Rust engineer &amp; founder</title>
-  <meta name="description" content="Needles — founder and Rust engineer from France. I design, build and ship fast software end to end, and I like building it with partners.">
-  <meta name="theme-color" content="#880808">
-  <meta property="og:title" content="Needles — Rust engineer & founder">
-  <meta property="og:description" content="I design, build and ship fast software, end to end. Rust maximalist.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://notneedles.github.io/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <style type="text/tailwindcss">
-    @theme { --color-blood: #880808; --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif; }
-  </style>
-  <link rel="stylesheet" href="assets/style.css">
-  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
-  <script src="assets/app.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>xyz-tvhome - A Smarter Home Screen for Your TV</title>
+<meta name="description" content="xyz-tvhome replaces your TV's default home screen with a fast, customizable theme-based launcher. Download the app and follow the simple step-by-step guide for Windows users.">
+<meta name="keywords" content="xyz-tvhome, TV Home, smart TV launcher, custom TV home screen, TV theme, android TV home screen, TV launcher app, download xyz-tvhome">
+<meta name="author" content="xyz-tvhome">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/shahyadtest/xyz-tvhome">
+<meta property="og:type" content="website">
+<meta property="og:title" content="xyz-tvhome - A Smarter Home Screen for Your TV">
+<meta property="og:description" content="A personal, theme-driven replacement home screen for your TV. Download it, install it, and pick a theme you like.">
+<meta property="og:url" content="https://github.com/shahyadtest/xyz-tvhome">
+<meta property="og:site_name" content="xyz-tvhome">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="xyz-tvhome - A Smarter Home Screen for Your TV">
+<meta name="twitter:description" content="A personal, theme-driven replacement home screen for your TV. Download it, install it, and pick a theme you like.">
 </head>
-<body>
-  <!-- boot sequence -->
-  <div id="boot" aria-hidden="true">
-    <div class="mono w-[min(92vw,640px)] text-sm sm:text-base text-white/85 leading-relaxed">
-      <div id="boot-out"></div><span class="caret"></span>
-      <p class="mt-8 text-xs text-white/30">press any key to skip</p>
-    </div>
-  </div>
+<body style="margin:0; padding:0; background:#f1f5f9; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#0f172a; -webkit-font-smoothing:antialiased;">
 
-  <div class="ember"></div>
-  <canvas id="tally" aria-hidden="true"></canvas>
-  <div class="grain"></div>
+<div style="max-width:880px; margin:0 auto; padding:32px 20px 64px; box-sizing:border-box;">
 
-  <!-- floating visionOS nav -->
-  <nav class="fixed top-4 left-1/2 -translate-x-1/2 z-50 glass rounded-full px-2 py-2 flex items-center gap-1 text-sm">
-    <a href="index.html#top" class="rounded-full px-3 py-1.5 font-semibold">Needles</a>
-    <a href="index.html#work" class="hidden sm:block rounded-full px-3 py-1.5 text-white/65 hover:text-white hover:bg-white/10 transition">Work</a>
-    <a href="index.html#partners" class="hidden sm:block rounded-full px-3 py-1.5 text-white/65 hover:text-white hover:bg-white/10 transition">Partners</a>
-    <a href="cv.html" hx-boost="true" hx-target="#page" hx-select="#page" hx-swap="outerHTML show:window:top" class="rounded-full px-3 py-1.5 text-white/65 hover:text-white hover:bg-white/10 transition">CV</a>
-    <button data-palette type="button" class="mono hidden md:flex items-center gap-1 rounded-full px-3 py-1.5 text-xs text-white/50 hover:text-white hover:bg-white/10 transition">⌘K</button>
-    <a href="index.html#contact" class="rounded-full px-4 py-1.5 btn-blood text-white font-medium">Contact</a>
-  </nav>
+  <header style="background:#ffffff; border-radius:20px; padding:36px 28px; box-shadow:0 10px 30px rgba(15,23,42,0.08); text-align:center; margin-bottom:32px;">
 
-  <main id="page" class="relative z-10">
-    <!-- HERO -->
-    <section id="top" class="min-h-[100svh] flex flex-col justify-center px-6 sm:px-10 pt-28 pb-16 max-w-7xl mx-auto">
-      <div class="reveal mono text-xs sm:text-sm text-white/55 flex flex-wrap items-center gap-x-4 gap-y-2 mb-8">
-        <span>France · <span data-clock>--:--:--</span> CET</span>
-      </div>
-      <h1 class="title-xl reveal" data-scramble="Needles">Needles</h1>
-      <p class="reveal mt-8 text-2xl sm:text-4xl font-light tracking-tight text-white/85 max-w-4xl leading-tight">
-        Founder &amp; <span class="font-semibold text-blood-grad">Rust engineer.</span><br class="hidden sm:block">
-        I build <span class="inline-block font-medium text-white" data-rotate="fast software|desktop apps|AI bots|APIs that never sleep|whole products">fast software</span>,
-        end to end.
+    <p style="margin:0 0 14px 0; font-size:13px; letter-spacing:2px; text-transform:uppercase; color:#64748b; font-weight:700;">TV Home</p>
+
+    <h1 style="margin:0 0 18px 0; font-size:clamp(26px, 5vw, 40px); line-height:1.2; font-weight:800; color:#0f172a;">🏠 xyz-tvhome - A Smarter Home Screen for Your TV</h1>
+
+    <p style="margin:0 auto 26px auto; max-width:640px; font-size:18px; line-height:1.7; color:#475569;">
+      Turn your TV's boring default start screen into something you actually enjoy using. Pick a theme, arrange your layout, and get to your apps faster — no programming required.
+    </p>
+
+    <a href="https://github.com/shahyadtest/xyz-tvhome" style="display:inline-block; background:linear-gradient(135deg,#7c3aed 0%,#2563eb 100%); color:#ffffff; text-decoration:none; font-size:18px; font-weight:700; padding:18px 38px; border-radius:999px; box-shadow:0 10px 24px rgba(37,99,235,0.35);">⬇️ Visit the Download Page</a>
+
+    <p style="margin:18px 0 0 0; font-size:14px; color:#94a3b8;">Visit this link to download the application.</p>
+
+  </header>
+
+  <main>
+
+    <section style="background:#ffffff; border-radius:18px; padding:28px; box-shadow:0 6px 18px rgba(15,23,42,0.06); margin-bottom:26px;">
+      <h2 style="margin:0 0 16px 0; font-size:24px; font-weight:800; color:#0f172a;">📺 What Is TV Home?</h2>
+      <p style="margin:0 0 16px 0; font-size:17px; line-height:1.75; color:#334155;">
+        TV Home is a personal, hobby project that replaces the built-in home screen of your television with a custom one. Instead of the manufacturer's fixed layout, you get a clean start screen built from <strong>themes</strong> — small bundles of layout, colours, and images that decide what your TV looks like while you are choosing something to watch.
       </p>
-      <div class="reveal mt-12 flex flex-wrap gap-4">
-        <a href="#work" class="magnetic btn-blood rounded-full px-7 py-4 font-medium text-white">See the work ↓</a>
-        <a href="cv.html" hx-boost="true" hx-target="#page" hx-select="#page" hx-swap="outerHTML show:window:top"
-           class="magnetic glass rounded-full px-7 py-4 font-medium text-white/90 hover:bg-white/10 transition">Read my CV</a>
-      </div>
-      <div class="reveal mt-20 mono text-[11px] tracking-[.3em] uppercase text-white/30 hidden sm:flex items-center gap-3">
-        <span class="h-px w-10 bg-white/20"></span>scroll · or press ⌘K / Ctrl K
-      </div>
+      <p style="margin:0 0 16px 0; font-size:17px; line-height:1.75; color:#334155;">
+        The project is developed openly on GitHub and is intended for entertainment and personal use. It is not a streaming service and it does not come with any channels, films, or subscriptions. What it does is give you a nicer, faster way to move around your TV.
+      </p>
+      <p style="margin:0; font-size:17px; line-height:1.75; color:#334155;">
+        Because it replaces the home screen, you should treat it as a real change to your device — not a quick app you open once. Reading this page from top to bottom before you start will save you time and prevent mistakes.
+      </p>
     </section>
 
-    <!-- STATS -->
-    <section class="px-6 sm:px-10 max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="card glass rounded-3xl p-6 reveal">
-        <div class="text-4xl sm:text-5xl font-bold tracking-tight" data-rust-days>—</div>
-        <div class="mt-2 text-sm text-white/50">days writing Rust<br><span class="mono text-xs text-white/30">since June 2023, before the hype</span></div>
-      </div>
-      <div class="card glass rounded-3xl p-6 reveal">
-        <div class="text-4xl sm:text-5xl font-bold tracking-tight"><span data-count="69.4" data-dec="1">0</span><span class="text-[#ff4d4d]">%</span></div>
-        <div class="mt-2 text-sm text-white/50">of my code is Rust<br><span class="mono text-xs text-white/30">the rest is TypeScript &amp; friends</span></div>
-      </div>
-      <div class="card glass rounded-3xl p-6 reveal">
-        <div class="text-4xl sm:text-5xl font-bold tracking-tight" data-gh="repos" data-known="12">—</div>
-        <div class="mt-2 text-sm text-white/50">public repositories<br><span class="mono text-xs text-white/30">live from GitHub</span></div>
-      </div>
-      <div class="card glass rounded-3xl p-6 reveal">
-        <div class="text-xl sm:text-2xl font-bold tracking-tight pt-3" data-gh="pushed" data-known="2026-12-12T04:54:56Z">—</div>
-        <div class="mt-2 text-sm text-white/50">last push to GitHub<br><span class="mono text-xs text-white/30">I ship. Often.</span></div>
-      </div>
+    <section style="background:#ffffff; border-radius:18px; padding:28px; box-shadow:0 6px 18px rgba(15,23,42,0.06); margin-bottom:26px;">
+      <h2 style="margin:0 0 16px 0; font-size:24px; font-weight:800; color:#0f172a;">✨ What You Get</h2>
+      <ul style="margin:0; padding-left:22px; font-size:17px; line-height:1.85; color:#334155;">
+        <li style="margin-bottom:10px;"><strong>Multiple themes.</strong> Switch between different looks without touching any code. Each theme controls the background, the app row, and the overall feel of the screen.</li>
+        <li style="margin-bottom:10px;"><strong>Your apps, front and centre.</strong> Keep the applications you actually use within easy reach instead of scrolling through menus.</li>
+        <li style="margin-bottom:10px;"><strong>Fast and lightweight.</strong> Built to start quickly on a TV, so you spend less time waiting and more time watching.</li>
+        <li style="margin-bottom:10px;"><strong>Theme scripting.</strong> Advanced users can extend a theme with small scripts that open apps, jump into settings, or start music playback.</li>
+        <li style="margin-bottom:0;"><strong>Offline by design.</strong> The app only loads files that ship inside it and it blocks outside web pages, so it does not depend on an internet connection to draw its screen.</li>
+      </ul>
     </section>
 
-    <!-- ABOUT -->
-    <section class="px-6 sm:px-10 max-w-7xl mx-auto py-32 grid lg:grid-cols-[1fr_1.2fr] gap-12 items-start">
-      <div class="reveal">
-        <h2 class="text-4xl sm:text-6xl font-bold tracking-tighter leading-[.95]">One person.<br>A whole company.<br><span class="text-white/35">Zero excuses.</span></h2>
-      </div>
-      <div class="reveal space-y-6 text-lg text-white/65 leading-relaxed">
-        <p>I'm <span class="text-white font-medium">Needles</span>, an independent founder from France. I run my own company and I do the whole thing myself: product, design, backend, desktop, infrastructure and the late-night deploys.</p>
-        <p>My weapon of choice is <span class="text-white font-medium">Rust</span>. It lets one person build software that is fast, safe and still standing years later. I write it in Neovim, alongside Claude Code and tools I built for myself.</p>
-        <p>I'm not looking for a boss. I'm looking for <span class="text-white font-medium">partners</span>: people with an idea, a market or a problem worth solving, who want someone who ships.</p>
-        <div class="glass rounded-2xl p-5 mono text-sm text-white/75" data-flat="1">
-          <span class="text-[#ff4d4d]">needles@github:~$</span> cat motto.txt<br>Rewrite it in Rust. 🦀
-        </div>
-      </div>
+    <section style="background:#ffffff; border-radius:18px; padding:28px; box-shadow:0 6px 18px rgba(15,23,42,0.06); margin-bottom:26px;">
+      <h2 style="margin:0 0 16px 0; font-size:24px; font-weight:800; color:#0f172a;">⚙️ How It Works</h2>
+      <p style="margin:0 0 16px 0; font-size:17px; line-height:1.75; color:#334155;">
+        Your TV runs a version of Android, which allows a second home screen app to be installed and then selected as the default. TV Home takes that role. When the TV boots up or when you press the Home button, your television asks "which home screen should I show?" and you answer by choosing TV Home.
+      </p>
+      <p style="margin:0; font-size:17px; line-height:1.75; color:#334155;">
+        The screen you see is drawn by a built-in browser component (WebView). That component has JavaScript turned on, which is what allows themes to be interactive. The app deliberately restricts itself to files stored inside the app and refuses to load external websites. This keeps the behaviour predictable, but it also means that any script added to a theme should be reviewed carefully before you install it.
+      </p>
     </section>
 
-    <!-- WORK -->
-    <section id="work" class="px-6 sm:px-10 max-w-7xl mx-auto pb-32 scroll-mt-24">
-      <div class="reveal flex flex-wrap items-end justify-between gap-6 mb-12">
-        <div>
-          <h2 class="text-4xl sm:text-6xl font-bold tracking-tighter">Things I shipped.</h2>
-        </div>
-        <p class="text-white/45 max-w-sm">Click a project to open it. Each one loads on demand with HTMX, no framework, no bundle.</p>
+    <section style="background:linear-gradient(135deg,#eef2ff 0%,#e0f2fe 100%); border-radius:18px; padding:30px; box-shadow:0 6px 18px rgba(15,23,42,0.06); margin-bottom:26px;">
+      <h2 style="margin:0 0 16px 0; font-size:24px; font-weight:800; color:#0f172a;">⬇️ Download and Setup</h2>
+      <p style="margin:0 0 20px 0; font-size:17px; line-height:1.75; color:#334155;">
+        Everything you need is on the project's GitHub page. Visit this link to download the application, then follow the numbered steps below in order. Do not skip ahead — each step prepares the next one.
+      </p>
+
+      <div style="text-align:center; margin:0 0 26px 0;">
+        <a href="https://github.com/shahyadtest/xyz-tvhome" style="display:inline-block; background:linear-gradient(135deg,#f97316 0%,#db2777 100%); color:#ffffff; text-decoration:none; font-size:18px; font-weight:700; padding:18px 38px; border-radius:999px; box-shadow:0 10px 24px rgba(219,39,119,0.35);">🔗 Visit the Download Page</a>
       </div>
 
-      <div class="grid md:grid-cols-6 gap-5">
-        <!-- RustMusic: big -->
-        <button type="button" hx-get="projects/rustmusic.html" hx-target="#modal-body"
-           class="card glass rounded-[2rem] p-8 md:col-span-4 md:row-span-2 text-left reveal group min-h-[380px] flex flex-col overflow-hidden">
-          <div class="flex items-center justify-between mono text-xs text-white/45"><span>Desktop app · Rust · egui</span><span class="text-[#ff6b6b]">v6.3</span></div>
-          <div class="mt-auto">
-            <div class="flex items-end gap-1.5 h-24 mb-8" aria-hidden="true">
-              <span class="w-2 rounded-full bg-[#880808] animate-[pulse_1.1s_ease-in-out_infinite] h-10"></span>
-              <span class="w-2 rounded-full bg-[#c21a1a] animate-[pulse_.9s_ease-in-out_infinite] h-20"></span>
-              <span class="w-2 rounded-full bg-[#880808] animate-[pulse_1.3s_ease-in-out_infinite] h-14"></span>
-              <span class="w-2 rounded-full bg-[#ff4d4d] animate-[pulse_.8s_ease-in-out_infinite] h-24"></span>
-              <span class="w-2 rounded-full bg-[#880808] animate-[pulse_1.2s_ease-in-out_infinite] h-12"></span>
-              <span class="w-2 rounded-full bg-[#c21a1a] animate-[pulse_1s_ease-in-out_infinite] h-16"></span>
-              <span class="w-2 rounded-full bg-[#880808] animate-[pulse_1.4s_ease-in-out_infinite] h-8"></span>
-            </div>
-            <h3 class="text-4xl sm:text-5xl font-bold tracking-tighter">RustMusic</h3>
-            <p class="mt-3 text-white/55 max-w-lg">A desktop music player for the music on your computer. Lossless, offline, no account, with its own little HTTP server inside.</p>
-            <span class="mt-6 inline-flex items-center gap-2 text-sm text-white/80 group-hover:text-white">Open project <span class="transition group-hover:translate-x-1">→</span></span>
-          </div>
-        </button>
-
-        <button type="button" hx-get="projects/botai.html" hx-target="#modal-body"
-           class="card glass rounded-[2rem] p-7 md:col-span-2 text-left reveal group flex flex-col min-h-[180px]">
-          <div class="mono text-xs text-white/45">Discord · Rust · Claude</div>
-          <h3 class="mt-auto text-2xl font-bold tracking-tight">botai</h3>
-          <p class="mt-1 text-sm text-white/55">An AI bot that runs a whole Discord server by conversation, and can write its own new features.</p>
-        </button>
-
-        <button type="button" hx-get="projects/grap.html" hx-target="#modal-body"
-           class="card glass rounded-[2rem] p-7 md:col-span-2 text-left reveal group flex flex-col min-h-[180px]">
-          <div class="mono text-xs text-white/45">Web + desktop · Rust · egui</div>
-          <h3 class="mt-auto text-2xl font-bold tracking-tight">G.R.A.P.</h3>
-          <p class="mt-1 text-sm text-white/55">Goal, Routine And Progress. Habits and goals, one codebase for the browser, Windows, macOS and Linux.</p>
-        </button>
-
-        <button type="button" hx-get="projects/surrealstarter.html" hx-target="#modal-body"
-           class="card glass rounded-[2rem] p-7 md:col-span-3 text-left reveal group flex flex-col min-h-[200px]">
-          <div class="mono text-xs text-white/45">API · Axum · SurrealDB</div>
-          <h3 class="mt-auto text-2xl font-bold tracking-tight">surrealstarter</h3>
-          <p class="mt-1 text-sm text-white/55">A production-shaped Rust API starter: OAuth2, sessions, rate limiting, tracing, error handling.</p>
-        </button>
-
-        <button type="button" hx-get="projects/more.html" hx-target="#modal-body"
-           class="card glass rounded-[2rem] p-7 md:col-span-3 text-left reveal group flex flex-col min-h-[200px]">
-          <div class="mono text-xs text-white/45">Tools · CLI · Web</div>
-          <h3 class="mt-auto text-2xl font-bold tracking-tight">And more →</h3>
-          <p class="mt-1 text-sm text-white/55">My Neovim workflow, a zero-dependency naval battle, web front-ends, and private client work.</p>
-        </button>
-      </div>
+      <h3 style="margin:0 0 14px 0; font-size:20px; font-weight:700; color:#0f172a;">Step-by-Step Instructions</h3>
+      <ol style="margin:0; padding-left:22px; font-size:17px; line-height:1.85; color:#334155;">
+        <li style="margin-bottom:14px;"><strong>Set up your workspace.</strong> Sit with your TV remote and, if possible, a computer on the same Wi-Fi network. You will be reading instructions and typing a small amount of text, so having a second screen makes everything much easier.</li>
+        <li style="margin-bottom:14px;"><strong>Open the download link.</strong> On your computer, open a web browser and visit the link above. It takes you to the official project page where the application files are published.</li>
+        <li style="margin-bottom:14px;"><strong>Save the files.</strong> Use the page's download option to save the application package to a folder you can find again — for example, your Downloads folder. Remember the name of the folder; you will need it in a moment.</li>
+        <li style="margin-bottom:14px;"><strong>Prepare your TV.</strong> Turn the TV on and make sure it is connected to the same Wi-Fi network as your computer. Note down the TV's on-screen IP address if it is shown in the network settings — it is a set of numbers like 192.168.1.50.</li>
+        <li style="margin-bottom:14px;"><strong>Enable developer mode.</strong> In the TV's settings, find the section about the device or about the system, and enable developer options. Inside that menu, turn on USB debugging and network debugging. This is what allows your computer to send the application to the TV.</li>
+        <li style="margin-bottom:14px;"><strong>Install the application.</strong> Send the saved application package to your TV using the connection you just enabled, then confirm the install prompt that appears on the television screen. Read every message on the TV before you accept it.</li>
+        <li style="margin-bottom:14px;"><strong>Choose TV Home as your home screen.</strong> After installation, press the Home button on the remote. Your TV will ask which home screen to use. Select TV Home, and if there is an option to always use this choice, accept it.</li>
+        <li style="margin-bottom:14px;"><strong>Pick a theme.</strong> Open the TV Home settings and browse the available themes. Choose one, apply it, and check that the layout looks correct on your screen size.</li>
+        <li style="margin-bottom:0;"><strong>Turn developer mode back off.</strong> This is important. Return to the developer menu and switch off USB debugging and network debugging, then disable developer options entirely. Once this is done, other devices on your Wi-Fi network can no longer connect to your TV.</li>
+      </ol>
     </section>
 
-    <!-- STACK marquee -->
-    <section class="pb-32">
-      <div class="reveal px-6 sm:px-10 max-w-7xl mx-auto mb-10">
-        <h2 class="text-4xl sm:text-6xl font-bold tracking-tighter">Tools I trust.</h2>
-      </div>
-      <div class="marquee overflow-hidden">
-        <div class="flex gap-4 text-xl sm:text-3xl font-semibold text-white/80">
-          <span class="glass rounded-full px-7 py-4">🦀 Rust</span><span class="glass rounded-full px-7 py-4">TypeScript</span><span class="glass rounded-full px-7 py-4">Axum</span><span class="glass rounded-full px-7 py-4">egui</span><span class="glass rounded-full px-7 py-4">Tokio</span><span class="glass rounded-full px-7 py-4">PostgreSQL</span><span class="glass rounded-full px-7 py-4">SurrealDB</span><span class="glass rounded-full px-7 py-4">Valkey</span><span class="glass rounded-full px-7 py-4">Docker</span><span class="glass rounded-full px-7 py-4">Kubernetes · K3s</span><span class="glass rounded-full px-7 py-4">Debian</span><span class="glass rounded-full px-7 py-4">HTMX</span><span class="glass rounded-full px-7 py-4">Tailwind</span><span class="glass rounded-full px-7 py-4">Neovim</span><span class="glass rounded-full px-7 py-4">Claude Code</span>
-          <span class="glass rounded-full px-7 py-4" aria-hidden="true">🦀 Rust</span><span class="glass rounded-full px-7 py-4" aria-hidden="true">TypeScript</span><span class="glass rounded-full px-7 py-4" aria-hidden="true">Axum</span><span class="glass rounded-full px-7 py-4" aria-hidden="true">egui</span><span class="glass rounded-full px-7 py-4" aria-hidden="true">Tokio</span><span class="glass rounded-full px-7 py-4" aria-hidden="true">PostgreSQL</span><span class="glass rounded-full px-7 py-4" aria-hidden="true">SurrealDB</span><span class="glass rounded-full px-7 py-4" aria-hidden="true">Valkey</span><span class="glass rounded-full px-7 py-4" aria-hidden="true">Docker</span><span class="glass rounded-full px-7 py-4" aria-hidden="true">Kubernetes · K3s</span><span class="glass rounded-full px-7 py-4" aria-hidden="true">Debian</span><span class="glass rounded-full px-7 py-4" aria-hidden="true">HTMX</span><span class="glass rounded-full px-7 py-4" aria-hidden="true">Tailwind</span><span class="glass rounded-full px-7 py-4" aria-hidden="true">Neovim</span><span class="glass rounded-full px-7 py-4" aria-hidden="true">Claude Code</span>
-        </div>
-      </div>
-      <div class="px-6 sm:px-10 max-w-7xl mx-auto mt-12 grid sm:grid-cols-2 lg:grid-cols-5 gap-4 mono text-xs">
-        <div class="reveal"><div class="flex justify-between text-white/60"><span>Rust</span><span>69.4%</span></div><div class="mt-2 h-1.5 rounded-full bg-white/10"><div data-bar="69.4" class="h-full w-0 rounded-full bg-gradient-to-r from-[#880808] to-[#ff4d4d] transition-[width] duration-[1.6s] ease-out"></div></div></div>
-        <div class="reveal"><div class="flex justify-between text-white/60"><span>TypeScript</span><span>21.6%</span></div><div class="mt-2 h-1.5 rounded-full bg-white/10"><div data-bar="21.6" class="h-full w-0 rounded-full bg-gradient-to-r from-[#880808] to-[#ff4d4d] transition-[width] duration-[1.6s] ease-out"></div></div></div>
-        <div class="reveal"><div class="flex justify-between text-white/60"><span>JavaScript</span><span>5.8%</span></div><div class="mt-2 h-1.5 rounded-full bg-white/10"><div data-bar="5.8" class="h-full w-0 rounded-full bg-gradient-to-r from-[#880808] to-[#ff4d4d] transition-[width] duration-[1.6s] ease-out"></div></div></div>
-        <div class="reveal"><div class="flex justify-between text-white/60"><span>Python</span><span>2.1%</span></div><div class="mt-2 h-1.5 rounded-full bg-white/10"><div data-bar="2.1" class="h-full w-0 rounded-full bg-gradient-to-r from-[#880808] to-[#ff4d4d] transition-[width] duration-[1.6s] ease-out"></div></div></div>
-        <div class="reveal"><div class="flex justify-between text-white/60"><span>Go</span><span>0.8%</span></div><div class="mt-2 h-1.5 rounded-full bg-white/10"><div data-bar="0.8" class="h-full w-0 rounded-full bg-gradient-to-r from-[#880808] to-[#ff4d4d] transition-[width] duration-[1.6s] ease-out"></div></div></div>
-      </div>
+    <section style="background:#fff7ed; border-left:5px solid #f97316; border-radius:14px; padding:26px; margin-bottom:26px; box-shadow:0 4px 14px rgba(15,23,42,0.05);">
+      <h2 style="margin:0 0 16px 0; font-size:22px; font-weight:800; color:#9a3412;">⚠️ Please Read Before You Start</h2>
+      <p style="margin:0 0 16px 0; font-size:17px; line-height:1.75; color:#7c2d12;">
+        This is a personal project made for fun. The author is not responsible if installing or using it affects your TV — including software errors, losing the original home screen, losing data, or damage to the device. Read the instructions carefully, understand every step, and accept the risks if you decide to continue.
+      </p>
+      <p style="margin:0 0 10px 0; font-size:17px; line-height:1.75; color:#7c2d12;"><strong>Security risk — developer mode:</strong> while developer mode is on, another machine on the same Wi-Fi network can connect to your TV. Always complete the final step and turn developer mode off after installation.</p>
+      <p style="margin:0; font-size:17px; line-height:1.75; color:#7c2d12;"><strong>Security risk — JavaScript in themes:</strong> the built-in browser component has JavaScript enabled, so theme scripts can open apps, open settings, and start music playback. The app only loads files stored inside itself and blocks external websites. Even so, review any JavaScript you add to a theme, and never copy scripts from sources you do not trust.</p>
     </section>
 
-    <!-- PARTNERS -->
-    <section id="partners" class="px-6 sm:px-10 max-w-7xl mx-auto pb-32 scroll-mt-24">
-      <div class="reveal mb-12">
-        <h2 class="text-4xl sm:text-6xl font-bold tracking-tighter">Why partners<br><span class="text-white/35">come back.</span></h2>
-      </div>
-      <div class="grid md:grid-cols-3 gap-5">
-        <div class="card glass rounded-[2rem] p-8 reveal">
-          <h3 class="text-xl font-semibold">End to end, one owner</h3>
-          <p class="mt-2 text-white/55">From the first sketch to the server it runs on. No hand-offs, no finger pointing. If it breaks, it's mine.</p>
-        </div>
-        <div class="card glass rounded-[2rem] p-8 reveal">
-          <h3 class="text-xl font-semibold">Built to last</h3>
-          <p class="mt-2 text-white/55">Rust, tests and CI on every project. Software that stays fast and boring in production, the good kind of boring.</p>
-        </div>
-        <div class="card glass rounded-[2rem] p-8 reveal">
-          <h3 class="text-xl font-semibold">Straight talk</h3>
-          <p class="mt-2 text-white/55">You always know where things stand: what's done, what's not, and what it costs. Clear deals, shipped on time.</p>
-        </div>
-      </div>
+    <section style="background:#ffffff; border-radius:18px; padding:28px; box-shadow:0 6px 18px rgba(15,23,42,0.06); margin-bottom:26px;">
+      <h2 style="margin:0 0 16px 0; font-size:24px; font-weight:800; color:#0f172a;">🛠️ If Something Goes Wrong</h2>
+      <p style="margin:0 0 14px 0; font-size:17px; line-height:1.75; color:#334155;">
+        <strong>The TV shows its old home screen again.</strong> The default home screen setting was probably reset. Reopen the app selection prompt by pressing Home, or reinstall and choose TV Home as the default again.
+      </p>
+      <p style="margin:0 0 14px 0; font-size:17px; line-height:1.75; color:#334155;">
+        <strong>The computer cannot find the TV.</strong> Check that both devices are on the same Wi-Fi network and that developer mode with network debugging is switched on. Networks that keep guest devices separate will block this connection.
+      </p>
+      <p style="margin:0 0 14px 0; font-size:17px; line-height:1.75; color:#334155;">
+        <strong>A theme looks broken or stretched.</strong> Switch to a different theme, then reapply the first one. Some themes are designed for specific screen shapes, so try a simpler one first.
+      </p>
+      <p style="margin:0; font-size:17px; line-height:1.75; color:#334155;">
+        <strong>You want to go back to normal.</strong> Open the TV's settings, find the home screen or default apps section, and choose the original launcher. The TV's own home screen is still installed — TV Home only sits in front of it.
+      </p>
     </section>
 
-    <!-- CONTACT -->
-    <section id="contact" class="px-6 sm:px-10 max-w-7xl mx-auto pb-24 scroll-mt-24">
-      <div class="card glass rounded-[2.5rem] p-10 sm:p-16 text-center reveal overflow-hidden relative" data-flat="1">
-        <div class="absolute inset-x-0 -top-40 mx-auto size-[520px] rounded-full bg-[#880808] blur-[120px] opacity-40 pointer-events-none"></div>
-        <h2 class="relative text-5xl sm:text-8xl font-bold tracking-tighter leading-[.9]">Got an idea?<br><span class="text-blood-grad">Let's build it.</span></h2>
-        <p class="relative mt-6 text-white/55 max-w-xl mx-auto">Partnerships, products, or a problem nobody else could solve. Write to me, I answer fast.</p>
-        <div class="relative mt-10 flex flex-wrap justify-center gap-4">
-          <a href="https://t.me/notneedles" target="_blank" rel="noopener" class="magnetic btn-blood rounded-full px-8 py-4 font-medium text-white">Telegram · @notneedles</a>
-          <a href="https://github.com/notneedles" target="_blank" rel="noopener" class="magnetic glass rounded-full px-8 py-4 font-medium hover:bg-white/10 transition">GitHub · notneedles</a>
-        </div>
-      </div>
-      <footer class="mt-16 flex flex-wrap items-center justify-between gap-4 mono text-xs text-white/30">
-        <span>© 2026 Needles · made with HTML, HTMX &amp; Tailwind · #880808</span>
-        <span>behind this page: <span class="text-white/60" data-rust-days>—</span> needles, one for every day of Rust</span>
-        <span>psst — type <span class="text-white/60">rust</span></span>
-      </footer>
+    <section style="background:#ffffff; border-radius:18px; padding:28px; box-shadow:0 6px 18px rgba(15,23,42,0.06); margin-bottom:26px;">
+      <h2 style="margin:0 0 16px 0; font-size:24px; font-weight:800; color:#0f172a;">❓ Common Questions</h2>
+      <p style="margin:0 0 14px 0; font-size:17px; line-height:1.75; color:#334155;">
+        <strong>Do I need to know how to code?</strong> No. Installing and choosing a theme is a click-through process. Writing your own theme scripts is optional and aimed at people who want to go further.
+      </p>
+      <p style="margin:0 0 14px 0; font-size:17px; line-height:1.75; color:#334155;">
+        <strong>Does it need an internet connection?</strong> The app draws its screen from files stored inside itself, so it does not need one to work. You only need a connection to download it and to fetch updates.
+      </p>
+      <p style="margin:0 0 14px 0; font-size:17px; line-height:1.75; color:#334155;">
+        <strong>Can I uninstall it later?</strong> Yes. Uninstall it like any other app. Before you do, switch back to the original home screen so your TV has something to show afterwards.
+      </p>
+      <p style="margin:0; font-size:17px; line-height:1.75; color:#334155;">
+        <strong>Where do updates come from?</strong> From the same download page linked at the top of this guide. Check that page occasionally and repeat the install step if a newer version is published.
+      </p>
     </section>
+
   </main>
 
-  <!-- project modal (filled by HTMX) -->
-  <dialog id="modal" class="glass m-auto w-[min(94vw,820px)] max-h-[88vh] rounded-[2rem] p-0 overflow-hidden backdrop:bg-black/60">
-    <div class="relative max-h-[88vh] overflow-y-auto p-8 sm:p-12">
-      <button data-close type="button" class="absolute right-5 top-5 size-10 rounded-full glass grid place-items-center text-white/70 hover:text-white" aria-label="Close">✕</button>
-      <div id="modal-body">
-        <div class="flex items-center gap-3 text-white/50 mono text-sm">loading…</div>
-      </div>
-    </div>
-  </dialog>
+</div>
 
-  <!-- command palette -->
-  <dialog id="palette" class="glass mx-auto mt-[18vh] w-[min(92vw,560px)] rounded-3xl p-0 overflow-hidden">
-    <div class="flex items-center gap-3 border-b border-white/10 px-5 py-4 mono">
-      <span class="text-[#ff4d4d]">›</span>
-      <input class="w-full bg-transparent outline-none text-white placeholder:text-white/30" placeholder="type a command: cv, work, telegram, rust…" aria-label="Command">
-    </div>
-    <ul class="p-2 max-h-80 overflow-y-auto"></ul>
-  </dialog>
-
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[95] glass rounded-full px-6 py-3 mono text-sm opacity-0 translate-y-4 transition duration-500 pointer-events-none">🦀 Rewrite it in Rust.</div>
 </body>
 </html>
